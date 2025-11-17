@@ -1,5 +1,6 @@
 package com.vivitasol.carcasamvvm
 
+import com.google.android.gms.ads.MobileAds // <-- Importacion de ads de google
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -13,9 +14,14 @@ import com.vivitasol.carcasamvvm.navigation.Route
 import com.vivitasol.carcasamvvm.views.MenuShellView
 import com.vivitasol.carcasamvvm.views.WelcomeView
 
+
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        MobileAds.initialize(this) {}//inicializacion del componente de ads
+
         setContent {
             Surface(color = MaterialTheme.colorScheme.background) {
                 val navController = rememberNavController()

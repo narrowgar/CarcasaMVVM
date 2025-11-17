@@ -20,6 +20,8 @@ import com.vivitasol.carcasamvvm.viewmodels.Option4ViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
+import com.vivitasol.carcasamvvm.components.AdmobBannerView //el componente de ads
+
 /**
  * CLASE 4: Estado, Persistencia y Animaciones
  * - Switch "Suscribirme" persistido con DataStore.
@@ -52,7 +54,12 @@ fun Option4View(
     val snackbarHostState = remember { SnackbarHostState() }
 
     Scaffold(
-        snackbarHost = { SnackbarHost(snackbarHostState) }
+        snackbarHost = { SnackbarHost(snackbarHostState) },
+        //añadimos el componente de ads en la barra inferior del scaffold
+                bottomBar = {
+            AdmobBannerView()
+        }
+
     ) { padding ->
         Box(Modifier.fillMaxSize()) {
 

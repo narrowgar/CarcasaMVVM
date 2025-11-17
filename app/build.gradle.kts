@@ -40,7 +40,9 @@ android {
 }
 
 dependencies {
-    //dependencias para room(vista 6)
+
+    // Dependencia de Google AdMob
+    implementation("com.google.android.gms:play-services-ads:23.1.0")
 
 
     //dependencias lifecycle
